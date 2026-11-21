@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>劉威毅 Wally Liu｜產品經理 × AI 應用工程</title>
+<meta name="description" content="劉威毅 Wei-Yi Liu：產品經理，也自己寫程式。七年多在演算法、硬體與製造之間做產品；現在把 AI 從 POC 推到每天在跑。">
+<meta name="theme-color" content="#F4EDDE">
+<meta property="og:title" content="劉威毅 Wally Liu｜產品經理 × AI 應用工程">
+<meta property="og:description" content="把 AI 從 POC 推到每天在跑：專案作品與工作經歷。">
+<meta property="og:image" content="https://wallyliu1111.github.io/assets/wally.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{
+  --paper:#F4EDDE; --paper-hi:#FBF6EA; --ink:#2A2118; --ink-2:#7A6A55;
+  --seal:#B23A2A; --seal-ink:#FDF6E9; --hair:rgba(42,33,24,.16); --mark:rgba(178,58,42,.13);
+  --f-serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:84px; -webkit-text-size-adjust:100%}
+body{margin:0; overflow-x:clip; background:var(--paper); color:var(--ink); font-family:var(--f-sans); font-size:17px; line-height:1.8; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--seal); outline-offset:3px}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 24px}
+.serif{font-family:var(--f-serif)}
+.mono{font-family:var(--f-mono)}
+
+/* ---------- header ---------- */
+.top{position:sticky; top:0; z-index:10; border-top:3px solid var(--seal); background:rgba(244,237,222,.92);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; height:60px}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--f-serif); font-weight:900; font-size:19px; white-space:nowrap}
+.brand-seal{display:grid; place-items:center; width:26px; height:26px; background:var(--seal); color:var(--seal-ink); font-size:15px; border-radius:3px}
+.nav{display:flex; align-items:center; gap:22px; font-size:15px}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--seal)}
+.nav .nav-gh{border:1px solid var(--seal); color:var(--seal); padding:3px 12px; border-radius:2px}
+.nav .nav-gh:hover{background:var(--seal); color:var(--seal-ink)}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:start}
+.hero h1{font-family:var(--f-serif); font-weight:900; font-size:clamp(36px,5.2vw,56px); line-height:1.25; margin:0 0 28px; letter-spacing:.01em}
+.hero h1 .accent{color:var(--seal); background:linear-gradient(transparent 62%, var(--mark) 62%); padding:0 2px}
+.intro p{margin:0 0 18px; color:var(--ink-2); font-size:17.5px}
+.intro strong{color:var(--ink); font-weight:600}
+.cta{display:flex; flex-wrap:wrap; gap:14px; margin:30px 0 34px}
+.btn{display:inline-block; padding:12px 22px; font-weight:700; font-size:16px; text-decoration:none; border:1px solid var(--ink); border-radius:2px; line-height:1.4}
+.btn-fill{background:var(--seal); border-color:var(--seal); color:var(--seal-ink)}
+.btn-fill:hover{background:#962F22; border-color:#962F22}
+.btn-line:hover{background:var(--ink); color:var(--paper)}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; border-top:1.5px solid var(--ink); padding-top:16px; margin:0}
+.stats dt{font-family:var(--f-serif); font-weight:900; font-size:26px; line-height:1.3; white-space:nowrap}
+.stats dd{margin:2px 0 0; font-size:13px; line-height:1.5; color:var(--ink-2)}
+
+/* photo card: the page signature */
+.portrait{position:relative; display:flex; justify-content:center; padding:8px 28px 40px 0}
+.vert{writing-mode:vertical-rl; font-family:var(--f-serif); font-weight:700; font-size:14px; letter-spacing:.35em; color:var(--ink-2); margin:22px 18px 0 0; white-space:nowrap}
+.card{position:relative; margin:0; background:var(--paper-hi); padding:14px 14px 18px; transform:rotate(2deg); box-shadow:0 1px 0 var(--hair), 0 18px 40px -18px rgba(42,33,24,.45); max-width:320px; width:100%}
+.card img{display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; background:#fff}
+.card figcaption{font-family:var(--f-mono); font-size:12.5px; line-height:1.6; color:var(--ink-2); margin-top:12px; padding-right:58px}
+.card figcaption b{color:var(--seal); font-weight:400}
+.stamp{position:absolute; right:-22px; bottom:-26px; width:74px; height:74px; border:2.5px solid var(--seal); border-radius:4px; color:var(--seal);
+  display:grid; place-items:center; transform:rotate(-8deg); background:rgba(251,246,234,.55)}
+.stamp span{writing-mode:vertical-rl; font-family:var(--f-serif); font-weight:900; font-size:21px; line-height:1.05; letter-spacing:.06em; height:2.3em}
+
+/* ---------- sections ---------- */
+.sec{padding:30px 0 56px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-top:2px solid var(--ink); padding-top:20px; margin-bottom:6px}
+.sec-head h2{font-family:var(--f-serif); font-weight:900; font-size:clamp(26px,3.2vw,34px); margin:0; line-height:1.3}
+.sec-head .aside{font-size:14px; color:var(--seal); text-align:right}
+.sec-lede{color:var(--ink-2); font-size:15.5px; margin:6px 0 18px}
+
+/* project list (dated rows) */
+.plist{list-style:none; margin:0; padding:0}
+.prow{display:grid; grid-template-columns:96px 1fr 120px; gap:22px; padding:22px 0; border-bottom:1px dashed var(--hair)}
+.prow time,.prow .when{font-family:var(--f-mono); font-size:13px; color:var(--ink-2); padding-top:5px}
+.prow .when-live{color:var(--seal)}
+.prow h3{font-family:var(--f-serif); font-weight:900; font-size:20px; line-height:1.45; margin:0 0 6px}
+.prow h3 a{text-decoration:underline; text-decoration-color:var(--seal); text-underline-offset:4px}
+.prow h3 a:hover{color:var(--seal)}
+.prow p{margin:0; color:var(--ink-2); font-size:15.5px; line-height:1.75}
+.proof{display:inline-block; margin-top:8px; font-size:14px; color:var(--ink); background:var(--mark); padding:1px 8px}
+.chips{display:flex; flex-wrap:wrap; gap:6px 8px; margin:10px 0 0; padding:0; list-style:none}
+.chips li{font-family:var(--f-mono); font-size:12px; border:1px solid var(--hair); padding:1px 8px; border-radius:2px; color:var(--ink-2)}
+.prow .cat{font-size:13px; color:var(--ink-2); text-align:right; padding-top:5px}
+
+/* career */
+.track{list-style:none; margin:26px 0 34px; padding:0; display:grid; grid-template-columns:repeat(5,1fr); position:relative}
+.track::before{content:""; position:absolute; left:0; right:0; top:7px; border-top:1.5px solid var(--ink)}
+.track li{position:relative; padding:24px 12px 0 0}
+.track li::before{content:""; position:absolute; top:0; left:0; width:15px; height:15px; border-radius:50%; background:var(--paper); border:2px solid var(--ink)}
+.track li:last-child::before{background:var(--seal); border-color:var(--seal)}
+.track b{display:block; font-family:var(--f-mono); font-size:13px; font-weight:400; color:var(--ink-2)}
+.track span{display:block; font-family:var(--f-serif); font-weight:700; font-size:15.5px; line-height:1.5}
+.job{display:grid; grid-template-columns:260px 1fr; gap:32px; padding:24px 0; border-bottom:1px dashed var(--hair)}
+.job h3{font-family:var(--f-serif); font-weight:900; font-size:22px; margin:0; line-height:1.4}
+.job .role{font-weight:600; margin:6px 0 2px; font-size:15.5px; line-height:1.6}
+.job .when{font-family:var(--f-mono); font-size:13px; color:var(--ink-2)}
+.job .about{font-size:14px; color:var(--ink-2); margin:8px 0 0; line-height:1.7}
+.job ul{margin:0; padding-left:1.1em}
+.job li{margin:0 0 8px; font-size:15.5px; line-height:1.75}
+.job li::marker{color:var(--seal)}
+
+/* skills */
+.skills{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-left:1px solid var(--hair); border-top:1px solid var(--hair); margin-top:20px}
+.skill{padding:20px 22px 22px; border-right:1px solid var(--hair); border-bottom:1px solid var(--hair)}
+.skill h3{font-family:var(--f-serif); font-weight:900; font-size:18px; margin:0 0 10px}
+.skill p{margin:0; font-size:15px; color:var(--ink-2); line-height:1.85}
+
+/* education + honours */
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:20px}
+.pair h3{font-family:var(--f-serif); font-weight:900; font-size:18px; margin:0 0 10px}
+.pair ul{list-style:none; margin:0; padding:0}
+.pair li{padding:10px 0; border-bottom:1px dashed var(--hair); font-size:15.5px}
+.pair li small{display:block; color:var(--ink-2); font-size:14px}
+
+/* english card */
+.en{display:grid; grid-template-columns:1fr 240px; gap:40px; border:1.5px solid var(--ink); background:var(--paper-hi); padding:30px 34px; margin-top:24px}
+.tag{display:inline-block; font-size:13px; color:var(--seal); border:1px solid var(--seal); padding:1px 10px; border-radius:2px}
+.en h3{font-family:var(--f-serif); font-weight:900; font-size:26px; margin:14px 0 10px; line-height:1.35}
+.en p{margin:0 0 12px; font-size:15.5px; color:var(--ink-2)}
+.en ul{margin:0; padding-left:1.1em; font-size:15.5px}
+.en li::marker{color:var(--seal)}
+.en-stats{border-left:1px solid var(--hair); padding-left:28px; margin:0}
+.en-stats dt{font-family:var(--f-serif); font-weight:900; font-size:28px; color:var(--seal); line-height:1.25}
+.en-stats dd{margin:0 0 16px; font-size:13px; color:var(--ink-2)}
+
+/* footer */
+.foot{border-top:2px solid var(--ink); margin-top:24px; padding:26px 0 40px; font-size:14.5px; color:var(--ink-2)}
+.foot .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px}
+.foot nav{display:flex; flex-wrap:wrap; gap:8px 22px}
+.foot a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--hair); text-underline-offset:3px}
+.foot a:hover{color:var(--seal); text-decoration-color:var(--seal)}
+
+/* load sequence: text settles, then the seal is pressed */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .rise-2{animation-delay:.12s} .rise-3{animation-delay:.24s} .rise-4{animation-delay:.36s}
+  .stamp{animation:press .55s cubic-bezier(.3,1.6,.5,1) .9s both}
+  @keyframes rise{from{opacity:0; transform:translateY(12px)}}
+  @keyframes press{from{opacity:0; transform:rotate(-8deg) scale(1.6)}}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr; gap:40px}
+  .portrait{justify-content:flex-start; padding-right:40px}
+  .stats{grid-template-columns:repeat(2,1fr); row-gap:14px}
+  .skills{grid-template-columns:1fr 1fr}
+  .job{grid-template-columns:1fr; gap:12px}
+  .en{grid-template-columns:1fr; gap:22px}
+  .en-stats{border-left:0; border-top:1px solid var(--hair); padding:18px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .en-stats dd{margin:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav a:not(.nav-gh){display:none}
+  .hero{padding:36px 0 48px}
+  .portrait{padding:4px 30px 36px 0}
+  .vert{margin-right:12px; font-size:13px}
+  .card{max-width:260px}
+  .prow{grid-template-columns:1fr; gap:4px}
+  .prow .cat{display:none}
+  .track{grid-template-columns:1fr; margin-left:4px}
+  .track::before{top:0; bottom:0; left:7px; right:auto; border-top:0; border-left:1.5px solid var(--ink)}
+  .track li{padding:0 0 16px 32px}
+  .skills{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr; gap:24px}
+  .en{padding:24px 20px}
+  .en-stats{grid-template-columns:1fr 1fr 1fr}
+  .en-stats dt{font-size:22px}
+  .sec-head{flex-direction:column; gap:2px}
+  .sec-head .aside{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="劉威毅 Wally Liu，回到頁首"><span class="brand-seal" aria-hidden="true">毅</span>劉威毅 Wally Liu</a>
+    <nav class="nav" aria-label="頁面導覽">
+      <a href="#projects">專案作品</a>
+      <a href="#career">工作經歷</a>
+      <a href="#skills">專長</a>
+      <a href="#en" lang="en">English</a>
+      <a class="nav-gh" href="https://github.com/Wallyliu1111">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="rise">把 AI 從 POC<br><span class="accent">推到每天在跑</span></h1>
+      <div class="intro rise rise-2">
+        <p>嗨，我是劉威毅 Wally。<br><strong>產品經理，也自己寫程式。</strong></p>
+        <p>七年多在演算法、硬體與製造之間做產品，<br>從規格書一路帶到客戶驗收與量產。</p>
+        <p>現在是研發中心的營運部經理，<br>用 AI 輔助開發把營運流程做成系統。<br>工作之外，自建每天在跑的 AI 基礎設施：<br>多 agent 工作台、記憶系統、隔離沙盒、資料湖。</p>
+      </div>
+      <div class="cta rise rise-3">
+        <a class="btn btn-fill" href="#projects">看專案作品</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/wei-yi-liu-120a62136">到 LinkedIn 看完整經歷</a>
+      </div>
+      <dl class="stats rise rise-4">
+        <div><dt>7 年+</dt><dd>產品與研發管理</dd></div>
+        <div><dt>−33%</dt><dd>交付週期</dd></div>
+        <div><dt>90%+</dt><dd>核心演算法標準場景效能</dd></div>
+        <div><dt>5 套</dt><dd>營運系統上線</dd></div>
+      </dl>
+    </div>
+
+    <div class="portrait">
+      <p class="vert" aria-hidden="true">寫規格・做系統・帶到量產</p>
+      <figure class="card">
+        <img src="assets/wally.jpg" width="360" height="360" alt="劉威毅的大頭照">
+        <figcaption><b>■</b> 劉威毅 Wei-Yi Liu<br>產品經理 × AI 應用工程</figcaption>
+        <div class="stamp" aria-hidden="true"><span>劉威毅印</span></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>專案作品</h2>
+      <span class="aside">全部為 AI 輔助獨立開發</span>
+    </div>
+    <p class="sec-lede">需求與架構由我決定，AI coding agent 負責實作與驗證。多數 repo 不公開。</p>
+
+    <ol class="plist">
+      <li class="prow">
+        <time datetime="2026-10">2026.10 –</time>
+        <div>
+          <h3>多 Agent 協作工作台 Agent Workbench</h3>
+          <p>把 Claude Code、Codex、Antigravity 三家 coding agent CLI 組成會互相交棒的團隊。Leader 提出流程圖，我核准後由程式逐關推進；需要我決定的事集中在一個地方，帳本記下每次執行的費用。每一段都先寫規格和會失敗的測試，由全新的 verifier 驗收才合併。</p>
+          <ul class="chips"><li>Electron</li><li>React</li><li>node-pty</li><li>Vitest</li><li>Playwright</li></ul>
+        </div>
+        <span class="cat">Agent 工具</span>
+      </li>
+      <li class="prow">
+        <time datetime="2026-08">2026.08</time>
+        <div>
+          <h3>容器化隔離瀏覽器沙盒</h3>
+          <p>讓 AI agent 在隔離容器裡操作 Chrome：CDP 只走私有網路、cap_drop=ALL、登入狀態放在獨立 volume，不碰日常瀏覽器；沙盒不可用時 fail-closed，不會退回日常瀏覽器。另外找出並修掉重連時誤開新分頁的資源洩漏。</p>
+          <ul class="chips"><li>Docker Compose</li><li>Chrome DevTools Protocol</li><li>noVNC</li></ul>
+        </div>
+        <span class="cat">AI 基礎設施</span>
+      </li>
+      <li class="prow">
+        <time datetime="2026-05">2026.05 –</time>
+        <div>
+          <h3>自架 AI 長期記憶系統與全量遷移</h3>
+          <p>PostgreSQL＋pgvector＋FastAPI，生成與 embedding 用本地模型，再評估雲端模型做成本與效能平衡。遷移時建 migration manifest、批次重送、冪等 ID、失敗對帳與修復管線。</p>
+          <ul class="chips"><li>PostgreSQL</li><li>pgvector</li><li>FastAPI</li><li>Ollama</li><li>Docker</li></ul>
+        </div>
+        <span class="cat">AI 基礎設施</span>
+      </li>
+      <li class="prow">
+        <time datetime="2026-05">2026.05 –</time>
+        <div>
+          <h3>婚禮即時相簿 SaaS</h3>
+          <p>多租戶即時相簿：賓客用 LINE 傳照片，自動分類、即時相簿、ZIP 打包，含金流與輪播抽獎。座位排席演算法以滿意度為目標函數，先做親和分群、貪婪放桌，再用局部搜尋優化，硬性與軟性迴避條件都支援。</p>
+          <span class="proof">已上線</span>
+          <ul class="chips"><li>Cloudflare Workers</li><li>Hono</li><li>D1</li><li>R2</li><li>Queues</li><li>HTMX</li></ul>
+        </div>
+        <span class="cat">全端產品</span>
+      </li>
+      <li class="prow">
+        <time datetime="2026-05">2026.05 –</time>
+        <div>
+          <h3>內容研究自動化管線</h3>
+          <p>RSS → 音訊 → 語音辨識 → LLM 結構化分析 → fail-closed 驗證 → 自動發布，多條每日、每週管線常態運轉。抽取有嚴格契約，引用必須逐字對得上原文；失敗紀錄與草稿版本全部保留。</p>
+          <ul class="chips"><li>MLX Whisper</li><li>多模型路由</li><li>cron</li></ul>
+        </div>
+        <span class="cat">資料管線</span>
+      </li>
+      <li class="prow">
+        <time datetime="2026-05">2026.05 –</time>
+        <div>
+          <h3>macOS 系統事故根因診斷</h3>
+          <p>秒級採樣監控加上 unified log 分析。CPU 高負載事故裡，逐一排除嫌疑、建時間線，並預先寫好判讀門檻再做 A/B 排除實驗，避免只抓到一個根因就收工。</p>
+          <ul class="chips"><li>launchd</li><li>unified log</li><li>SQLite</li></ul>
+        </div>
+        <span class="cat">系統診斷</span>
+      </li>
+      <li class="prow">
+        <time datetime="2026-04">2026.04 –</time>
+        <div>
+          <h3>台股資料湖與每日自動化 QA</h3>
+          <p>行情、券商分點與官方資料落地成單一事實來源；多 shard 平行回補附 IP ban 防護，中斷可續跑。每天自動比對每個資料集在每個交易日是否到齊，缺料才告警。</p>
+          <ul class="chips"><li>Python</li><li>parquet</li><li>DuckDB</li><li>MCP</li></ul>
+        </div>
+        <span class="cat">資料工程</span>
+      </li>
+      <li class="prow">
+        <span class="when">2026.06 –</span>
+        <div>
+          <h3><a href="https://github.com/Wallyliu1111/mailbox-router">mailbox-router</a></h3>
+          <p>讓多個 LLM agent session 用檔案信件互相派工的協調協定。router 只負責投遞、不讀內容；讀信、處理、回信都由各自的 session 完成，常駐 supervisor 做健康監測。</p>
+          <span class="proof">開源・Python・附測試</span>
+          <ul class="chips"><li>Python</li><li>launchd</li></ul>
+        </div>
+        <span class="cat">開源</span>
+      </li>
+      <li class="prow">
+        <span class="when when-live">開發中</span>
+        <div>
+          <h3>SlimeGO 地圖接案平台</h3>
+          <p>發布者、執行者、審核員三種角色；爭議由去中心化陪審團審核，LLM 當陪審的後備判斷。地理查詢用 PostGIS，任務即時推播用 Socket.IO。</p>
+          <ul class="chips"><li>NestJS</li><li>Flutter</li><li>PostgreSQL / PostGIS</li><li>Redis</li></ul>
+        </div>
+        <span class="cat">全端產品</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="career">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>工作經歷</h2>
+      <span class="aside">從產線、影像 AI 到穿戴演算法</span>
+    </div>
+
+    <ol class="track" aria-label="職涯時間軸">
+      <li><b>2018</b><span>邦特・研發專案經理</span></li>
+      <li><b>2022</b><span>華碩・產品經理</span></li>
+      <li><b>2023</b><span>太豪・產品經理兼研發副主管</span></li>
+      <li><b>2024</b><span>GoMore・產品發展經理</span></li>
+      <li><b>2026</b><span>GoMore・營運部經理</span></li>
+    </ol>
+
+    <article class="job">
+      <div>
+        <h3>GoMore</h3>
+        <p class="role">營運部經理（研發中心）<br>前產品發展經理</p>
+        <span class="when">2024.04 – 現在</span>
+        <p class="about">穿戴演算法公司，把裝置端 Edge AI 演算法授權給全球手機與穿戴品牌。</p>
+      </div>
+      <ul>
+        <li>主導 Wellness 演算法產品線與 Edge AI SDK（v1.8 → 1.11），帶 2 名 PM、最多同時管理 20 條開發專案；核心演算法標準場景效能從約 75% 提升到 90% 以上。</li>
+        <li>導入客戶共同驗收機制，規劃到交付的週期從 6 個月縮到 4 個月（−33%）。</li>
+        <li>定義並撰寫對外演算法技術規格文件：演算法邏輯、感測器需求、場景限制與失效邊界、效能規格，交給品牌與 ODM 研發團隊評估整合。晶片與感測器夥伴：Qualcomm（整合可行性評估與提案）、Murata、Synaptics。</li>
+        <li>提議成立 PMO 並擔任負責人；建立跨部門成本評估流程。</li>
+        <li>轉任營運部經理後，以 AI 輔助開發（規格驅動＋測試驅動）與資訊處合作上線五套營運系統；唯讀 MCP 營運 Dashboard 省下約兩名助理的拉表作業，LLM 數據分析省下 80% 分析時間。</li>
+        <li>2024 年度全公司 MVP（全公司 6 位）。</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div>
+        <h3>太豪 TaiHao</h3>
+        <p class="role">產品經理兼研發副主管</p>
+        <span class="when">2023.07 – 2024.02</span>
+        <p class="about">A 輪影像 AI 新創，受邀加入。</p>
+      </div>
+      <ul>
+        <li>與研發處長共管 9 名工程師，直接向總經理匯報。</li>
+        <li>推動影像 AI 模型迭代，聚焦偵測靈敏度、偽陽性控制與分類準確度。</li>
+        <li>重建研發專案管理與考評方式，文件產出效率提升 50%。</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div>
+        <h3>華碩 ASUS</h3>
+        <p class="role">Product Manager, AI Fleet</p>
+        <span class="when">2022.04 – 2023.07</span>
+        <p class="about">影像 AI 軟體產品。</p>
+      </div>
+      <ul>
+        <li>主導模型驗證：多中心資料收集 → 人工與 AI 判讀仲裁建立 ground truth → Sensitivity／Specificity 驗證，產品於 2022 年 12 月取得主管機關核准上市。</li>
+        <li>自己寫影片標註工具（規格、流程到程式），標註效率提升 400%。</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div>
+        <h3>邦特 Bioteq</h3>
+        <p class="role">研發專案經理</p>
+        <span class="when">2018.10 – 2022.03</span>
+        <p class="about">上櫃製造公司。</p>
+      </div>
+      <ul>
+        <li>疫情期間主導口罩產線 0 → 1：供應商、製程導入、規格與 SOP、查廠到上市；另一項產品同樣從 0 開發到上市。</li>
+        <li>通過 5 件歐盟認證、9 次品質系統稽核零重大缺失。</li>
+        <li>自建自動化甘特圖與風險導向驗證藍圖，同仁規劃作業效率提升近四倍。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>專長</h2>
+      <span class="aside">寫得出規格，也做得出系統</span>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3>LLM 與 Agent 工程</h3><p>RAG、Agent 設計與編排、MCP server、Prompt Engineering、Agent 沙盒與權限邊界</p></div>
+      <div class="skill"><h3>AI 基礎設施與資料</h3><p>pgvector 向量記憶、資料遷移工程、parquet／DuckDB 資料湖、資料 QA 與稽核設計、Docker、launchd／cron</p></div>
+      <div class="skill"><h3>機器學習</h3><p>資料清洗、特徵與標籤定義、模型訓練與評估（AUC／ROC、F1、混淆矩陣）、PyTorch、TensorFlow</p></div>
+      <div class="skill"><h3>產品與專案管理</h3><p>PRD 與技術規格書、NPI（EVT／DVT／PVT／MP）、Roadmap、Scrum 與 Jira、成本評估、PMO</p></div>
+      <div class="skill"><h3>AI 原生開發方法</h3><p>規格驅動開發（SDD）、測試驅動開發（TDD）、多個 AI coding agent 分工協作、全新 context 的驗收</p></div>
+      <div class="skill"><h3>語言</h3><p>中文（母語）、台語（精通）、英文（可用英文做技術討論）</p></div>
+    </div>
+
+    <div class="pair">
+      <div>
+        <h3>學歷</h3>
+        <ul>
+          <li>國立清華大學　生物科技研究所　碩士<small>2016 – 2018・碩士論文發表於國際期刊（IF 11.5，領域前 7.1%）</small></li>
+          <li>銘傳大學　生物科技學系　學士<small>2012 – 2016</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>榮譽</h3>
+        <ul>
+          <li>2024 GoMore 全公司 MVP<small>全公司 6 位，表彰建立制度、提升整體產出</small></li>
+          <li>經營管理訓練班期末成果發表第二名<small>邦特生物科技</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="en" lang="en">
+  <div class="wrap">
+    <div class="en">
+      <div>
+        <span class="tag">In English</span>
+        <h3>Product manager who also writes the code</h3>
+        <p>For 7+ years I have taken algorithms and hardware from specification to customer acceptance and mass production. Today I am Operations Manager in the R&amp;D Center at GoMore, an Edge AI algorithm company, and I build AI systems that run every day.</p>
+        <ul>
+          <li>Cut the delivery cycle from 6 to 4 months and raised core algorithm performance in standard scenarios from ~75% to 90%+.</li>
+          <li>Shipped 5 internal systems with AI-assisted spec- and test-driven development.</li>
+          <li>Built Agent Workbench, a macOS app that runs three coding-agent CLIs as one team.</li>
+        </ul>
+      </div>
+      <dl class="en-stats">
+        <div><dt>7+ yrs</dt><dd>product &amp; R&amp;D management</dd></div>
+        <div><dt>−33%</dt><dd>delivery cycle</dd></div>
+        <div><dt>5</dt><dd>internal systems shipped</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="聯絡方式">
+      <a href="mailto:wally6653@gapp.nthu.edu.tw">wally6653@gapp.nthu.edu.tw</a>
+      <a href="https://www.linkedin.com/in/wei-yi-liu-120a62136">LinkedIn</a>
+      <a href="https://github.com/Wallyliu1111">GitHub</a>
+    </nav>
+    <span>© 2026 劉威毅 Wei-Yi Liu</span>
+  </div>
+</footer>
+
+</body>
+</html>
